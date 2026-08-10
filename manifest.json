@@ -1,0 +1,11 @@
+{
+  "name": "OM LINMAS SIAGA — Satlinmas Tanah Bumbu",
+  "short_name": "OM LINMAS SIAGA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fa",
+  "theme_color": "#0b2143",
+  "description": "Sistem Informasi Manajemen, Monitoring dan Pelayanan Satlinmas Kabupaten Tanah Bumbu"
+}
