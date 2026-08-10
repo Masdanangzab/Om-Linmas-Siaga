@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b2143" />
+  <meta name="description" content="OM LINMAS SIAGA — Satlinmas Digital Command Center Kabupaten Tanah Bumbu" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/app.css" />
+  <title>OM LINMAS SIAGA — Kabupaten Tanah Bumbu</title>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">OL</div>
+      <div><strong>OM LINMAS SIAGA</strong><small>Satlinmas Digital Command Center<br>Kabupaten Tanah Bumbu</small></div>
+    </div>
+    <nav>
+      <p>DASHBOARD</p>
+      <button class="nav active" data-page="dashboard">Dashboard Utama</button>
+      <button class="nav" data-page="command">Command Center</button>
+      <p>DATA SATLINMAS</p>
+      <button class="nav" data-page="anggota">Data Anggota</button>
+      <button class="nav" data-page="ekta">E-KTA Satlinmas</button>
+      <button class="nav" data-page="academy">Kompetensi & Pelatihan</button>
+      <p>POSKAMLING</p>
+      <button class="nav" data-page="poskamling">Data & Monitoring</button>
+      <p>OPERASIONAL</p>
+      <button class="nav" data-page="penugasan">Penugasan Digital</button>
+      <button class="nav" data-page="lapor">Lapor Cepat</button>
+      <p>6 SPM & MONITORING</p>
+      <button class="nav" data-page="spm">LINMAS 6 SPM</button>
+      <button class="nav" data-page="statistik">Statistik & Rekap</button>
+      <p>ADMINISTRASI</p>
+      <button class="nav" data-page="administrasi">Dokumen & Laporan</button>
+      <p>SISTEM</p>
+      <button class="nav" data-page="pengaturan">Pengaturan & Backup</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button id="menuBtn" class="iconbtn">☰</button>
+      <div class="search"><span>⌕</span><input id="globalSearch" placeholder="Cari anggota, NIK, desa, nomor registrasi..." /></div>
+      <div class="top-right"><span class="online">● Sistem Aktif</span><button class="iconbtn">🔔</button><div class="user"><b>SatpolPP</b><small>Super Admin Kabupaten</small></div></div>
+    </header>
+
+    <div class="content">
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div><span class="kicker">SATLINMAS DIGITAL COMMAND CENTER</span><h1 id="greeting">Selamat Pagi, Admin Satlinmas!</h1><p>Monitoring personel, Poskamling, penugasan, kejadian, 6 SPM dan layanan masyarakat Kabupaten Tanah Bumbu dalam satu sistem.</p><div class="chips"><span id="today"></span><span>● Command Center aktif</span></div></div>
+          <div class="hero-mini"><div><b>3.938</b><small>Anggota</small></div><div><b>157</b><small>Desa/Kel</small></div><div><b>12</b><small>Kecamatan</small></div><div><b>612</b><small>Poskamling</small></div></div>
+        </div>
+        <div class="kpis" id="kpiGrid"></div>
+        <div class="grid2">
+          <div class="card"><div class="card-head"><div><h3>Aksi Cepat</h3><small>Akses fungsi operasional utama</small></div></div><div class="quick"><button data-go="anggota">＋ Tambah Anggota</button><button data-go="ekta">▣ Buat E-KTA</button><button data-go="lapor">⚠ Lapor Kejadian</button><button data-go="penugasan">▤ Buat Penugasan</button><button data-go="poskamling">⌂ Monitoring Pos</button><button data-go="spm">✓ 6 SPM</button></div></div>
+          <div class="card"><div class="card-head"><div><h3>Aktivitas Terbaru</h3><small>Ringkasan sistem</small></div></div><div id="activity"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-command"><div class="page-head"><div><span class="kicker">COMMAND CENTER</span><h1>Monitoring Wilayah</h1><p>Status kejadian, Poskamling, dan penugasan aktif.</p></div></div><div class="grid2"><div class="card mapfake"><h3>Peta Operasional Tanah Bumbu</h3><div class="mapboard"><span class="pin p1">●</span><span class="pin p2">●</span><span class="pin p3">●</span><span class="pin p4">●</span><div>GIS siap diintegrasikan dengan Leaflet/OpenStreetMap pada versi server.</div></div></div><div class="card"><h3>Feed Kejadian</h3><div id="commandFeed"></div></div></div></section>
+
+      <section class="page" id="page-anggota"><div class="page-head"><div><span class="kicker">DATA SATLINMAS</span><h1>Data Anggota</h1><p>Kelola profil personel dan status keanggotaan.</p></div><button class="btn primary" id="addMember">＋ Tambah Anggota</button></div><div class="card"><div class="toolbar"><input id="memberSearch" placeholder="Cari nama/NIK/desa..." /><select id="memberDistrict"><option value="">Semua Kecamatan</option></select><button class="btn" id="exportMembers">Export CSV</button></div><div class="tablewrap"><table><thead><tr><th>Nama</th><th>NIK</th><th>Desa/Kel</th><th>Kecamatan</th><th>Status</th><th>E-KTA</th><th>Aksi</th></tr></thead><tbody id="memberRows"></tbody></table></div></div></section>
+
+      <section class="page" id="page-ekta"><div class="page-head"><div><span class="kicker">IDENTITAS DIGITAL</span><h1>E-KTA Satlinmas</h1><p>Pengelolaan, kustomisasi, QR, preview dan pencetakan KTA.</p></div><button class="btn primary" id="printKta">Cetak KTA</button></div><div class="grid-kta"><div class="card"><div class="card-head"><div><h3>Preview Kartu</h3><small>Depan dan belakang</small></div></div><div class="kta-tabs"><button class="tab active" data-side="front">Tampak Depan</button><button class="tab" data-side="back">Tampak Belakang</button></div><div class="kta-card" id="ktaFront"><div class="kta-title">KARTU TANDA ANGGOTA<br><b>SATLINMAS</b></div><div class="kta-watermark">LINMAS</div><div class="kta-body"><div class="photo" id="ktaPhoto">FOTO</div><div class="kta-data"><div>Nama <b id="vName">[Nama Anggota]</b></div><div>NIK <b id="vNik">[NIK]</b></div><div>Alamat <b id="vAddress">[Alamat]</b></div><div>Kel/Desa <b id="vVillage">[Kelurahan/Desa]</b></div><div>Kecamatan <b id="vDistrict">[Kecamatan]</b></div><div>Kab/Kota <b>Tanah Bumbu</b></div><div>Provinsi <b>Kalimantan Selatan</b></div></div></div><div class="kta-bottom"><span>No Registrasi: <b id="vReg">[Nomor Registrasi]</b></span><div class="qr">QR</div></div></div><div class="kta-card hidden" id="ktaBack"><div class="kta-title"><b>SUMPAH/JANJI ANGGOTA SATLINMAS</b></div><div class="kta-watermark">LINMAS</div><ol><li>Kami anggota Satuan Perlindungan Masyarakat adalah warga Negara Kesatuan Republik Indonesia yang bertaqwa kepada Tuhan Yang Maha Esa dan berasaskan Pancasila dengan penuh kesadaran mengemban hak dan kewajiban dalam memberikan perlindungan kepada masyarakat dan melakukan pembelaan Negara.</li><li>Kami anggota Satuan Perlindungan Masyarakat adalah warga Negara Kesatuan Republik Indonesia yang siap membantu pemerintah dan pemerintah daerah dalam meminimalkan dan/atau mencegah segala bentuk potensi bencana dan gangguan yang mengancam keamanan, ketentraman, serta ketertiban masyarakat.</li><li>Kami anggota Satuan Perlindungan Masyarakat adalah warga Negara Kesatuan Republik Indonesia yang dalam melaksanakan tugas selalu mengutamakan kepentingan nasional di atas kepentingan pribadi dan golongan dengan memegang teguh disiplin, patuh dan taat kepada hukum yang berlaku.</li></ol></div></div><div class="card settings"><h3>Kustomisasi KTA</h3><label>Pilih Anggota<select id="ktaMember"></select></label><label>Nama<input id="ktaName" /></label><label>NIK<input id="ktaNik" /></label><label>Alamat<input id="ktaAddress" /></label><div class="row2"><label>Kel/Desa<input id="ktaVillage" /></label><label>Kecamatan<input id="ktaDistrict" /></label></div><label>Nomor Registrasi<input id="ktaReg" /></label><label>Foto<input type="file" id="ktaPhotoInput" accept="image/*" /></label><label>Opacity Watermark<input type="range" id="watermarkOpacity" min="3" max="20" value="10" /></label><button class="btn primary" id="saveKta">Simpan E-KTA</button></div></div></section>
+
+      <section class="page" id="page-academy"><div class="page-head"><div><span class="kicker">LINMAS ACADEMY</span><h1>Kompetensi & Pelatihan</h1><p>Riwayat pengembangan kapasitas personel.</p></div></div><div class="kpis" id="academyKpis"></div><div class="card"><h3>Modul Kompetensi</h3><div class="quick"><button>Trantibum</button><button>Kebencanaan</button><button>Pertolongan Pertama</button><button>Pemadaman Awal</button><button>Poskamling</button><button>Komunikasi Lapangan</button></div></div></section>
+
+      <section class="page" id="page-poskamling"><div class="page-head"><div><span class="kicker">E-POSKAMLING</span><h1>Data & Monitoring Poskamling</h1><p>Pembinaan, sarana, status aktif, dan kesiapsiagaan wilayah.</p></div><button class="btn primary" id="addPos">＋ Tambah Poskamling</button></div><div class="kpis" id="posKpis"></div><div class="card"><div class="tablewrap"><table><thead><tr><th>Poskamling</th><th>Desa</th><th>Kecamatan</th><th>Personel</th><th>APAR</th><th>Peta Rawan</th><th>Status</th></tr></thead><tbody id="posRows"></tbody></table></div></div></section>
+
+      <section class="page" id="page-penugasan"><div class="page-head"><div><span class="kicker">OPERASIONAL</span><h1>Penugasan Digital</h1><p>Penjadwalan dan monitoring pelaksanaan tugas Satlinmas.</p></div><button class="btn primary" id="addTask">＋ Buat Penugasan</button></div><div class="card"><div id="taskList"></div></div></section>
+
+      <section class="page" id="page-lapor"><div class="page-head"><div><span class="kicker">LINMAS QUICK REPORT</span><h1>Lapor Cepat Satlinmas</h1><p>Form mobile-friendly untuk laporan kejadian lapangan.</p></div><button class="btn danger" id="panic">🚨 LAPOR DARURAT</button></div><div class="grid2"><form class="card form" id="reportForm"><label>Jenis Kejadian<select id="reportType"><option>Gangguan Trantibum</option><option>Kebakaran</option><option>Bencana</option><option>Kecelakaan</option><option>Konflik Sosial</option><option>Orang Hilang</option><option>Lainnya</option></select></label><label>Lokasi<input id="reportLocation" required /></label><label>Uraian<textarea id="reportDesc" rows="5" required></textarea></label><div class="row2"><button type="button" class="btn" id="getGps">Ambil GPS</button><button class="btn primary">Kirim Laporan</button></div><small id="gpsText">GPS belum diambil.</small></form><div class="card"><h3>Laporan Terbaru</h3><div id="reportList"></div></div></div></section>
+
+      <section class="page" id="page-spm"><div class="page-head"><div><span class="kicker">6 SPM</span><h1>Monitoring Desa / Posyandu</h1><p>Checklist kesiapsiagaan dan perlindungan masyarakat.</p></div></div><div class="grid2"><div class="card"><h3>Checklist Monitoring</h3><div class="checklist" id="spmChecklist"></div><div class="score"><span>Skor Kepatuhan</span><b id="spmScore">0%</b></div></div><div class="card"><h3>Status Pembinaan</h3><div id="spmStatus" class="big-status">Belum Dinilai</div><p>Indikator: Pojok 112, APAR, peta rawan, jadwal Poskamling, kontak darurat, dokumentasi pembinaan, personel Satlinmas, informasi kesiapsiagaan.</p></div></div></section>
+
+      <section class="page" id="page-statistik"><div class="page-head"><div><span class="kicker">MONITORING</span><h1>Statistik & Rekap</h1><p>Ringkasan indikator operasional Satlinmas.</p></div><button class="btn" id="exportSummary">Export Rekap</button></div><div class="kpis" id="statKpis"></div><div class="card"><h3>Distribusi Anggota per Kecamatan</h3><div id="bars" class="bars"></div></div></section>
+
+      <section class="page" id="page-administrasi"><div class="page-head"><div><span class="kicker">ADMINISTRASI</span><h1>Dokumen & Laporan</h1><p>Template dokumen operasional dan rekap kegiatan.</p></div></div><div class="docgrid"><button>Surat Tugas</button><button>Surat Perintah</button><button>Berita Acara</button><button>Daftar Hadir</button><button>Laporan Kegiatan</button><button>Rekap Bulanan</button></div></section>
+
+      <section class="page" id="page-pengaturan"><div class="page-head"><div><span class="kicker">SISTEM</span><h1>Pengaturan & Backup</h1><p>Konfigurasi operator dan pemeliharaan data.</p></div></div><div class="grid2"><div class="card form"><label>Role Aktif<select id="role"><option>Super Admin Kabupaten</option><option>Bidang Trantibumlinmas</option><option>Admin Kecamatan</option><option>Admin Desa/Kelurahan</option><option>Ketua Satlinmas</option><option>Anggota Satlinmas</option><option>Pimpinan</option></select></label><label>Nama Operator<input id="operator" value="SatpolPP" /></label><button class="btn primary" id="saveSettings">Simpan Pengaturan</button></div><div class="card"><h3>Backup Data</h3><div class="quick"><button id="backup">Backup JSON</button><button id="restore">Restore JSON</button><input type="file" id="restoreFile" accept="application/json" hidden /><button id="reset" class="dangerbox">Reset Data Demo</button></div><p class="muted">Data versi ini tersimpan pada LocalStorage browser. Untuk multi-user resmi, gunakan backend/database server dan autentikasi server-side.</p></div></div></section>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="memberModal"><div class="modalbox"><div class="modalhead"><h3>Data Anggota</h3><button data-close="memberModal">×</button></div><div class="form"><input type="hidden" id="mId" /><div class="row2"><label>Nama<input id="mName" /></label><label>NIK<input id="mNik" /></label></div><label>Alamat<input id="mAddress" /></label><div class="row2"><label>Desa/Kel<input id="mVillage" /></label><label>Kecamatan<select id="mDistrict"></select></label></div><div class="row2"><label>No. HP<input id="mPhone" /></label><label>Status<select id="mStatus"><option>Aktif</option><option>Nonaktif</option></select></label></div><label>Keterampilan<input id="mSkill" /></label><button class="btn primary" id="saveMember">Simpan Anggota</button></div></div></div>
+
+<div class="modal" id="posModal"><div class="modalbox"><div class="modalhead"><h3>Data Poskamling</h3><button data-close="posModal">×</button></div><div class="form"><label>Nama Poskamling<input id="pName" /></label><div class="row2"><label>Desa<input id="pVillage" /></label><label>Kecamatan<select id="pDistrict"></select></label></div><div class="row2"><label>Personel<input id="pPeople" type="number" /></label><label>Status<select id="pStatus"><option>Aktif</option><option>Perlu Pembinaan</option><option>Tidak Aktif</option></select></label></div><div class="row2"><label>APAR<select id="pApar"><option>Tersedia</option><option>Belum</option></select></label><label>Peta Rawan<select id="pMap"><option>Tersedia</option><option>Belum</option></select></label></div><button class="btn primary" id="savePos">Simpan Poskamling</button></div></div></div>
+
+<div class="modal" id="taskModal"><div class="modalbox"><div class="modalhead"><h3>Penugasan Digital</h3><button data-close="taskModal">×</button></div><div class="form"><label>Nama Kegiatan<input id="tName" /></label><label>Lokasi<input id="tLocation" /></label><div class="row2"><label>Tanggal<input id="tDate" type="date" /></label><label>Jumlah Personel<input id="tPeople" type="number" /></label></div><button class="btn primary" id="saveTask">Simpan Penugasan</button></div></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
