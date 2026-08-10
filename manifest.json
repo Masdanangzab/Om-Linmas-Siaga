@@ -1,7 +1,7 @@
 {
   "name": "OM LINMAS SIAGA — Satlinmas Tanah Bumbu",
   "short_name": "OM LINMAS SIAGA",
-  "start_url": "./index.html",
+  "start_url": "./cloud.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
