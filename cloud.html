@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b2143" />
+  <meta name="description" content="OM LINMAS SIAGA Cloud — Satlinmas Kabupaten Tanah Bumbu" />
+  <link rel="manifest" href="manifest.json" />
+  <title>OM LINMAS SIAGA Cloud</title>
+  <style>
+    :root{--navy:#0b2143;--blue:#1463df;--bg:#eef3f8;--text:#15243b;--muted:#6b7b91;--ok:#16845b;--warn:#b7791f;--err:#c83f49;--line:#dce5ef}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+    [hidden]{display:none!important}.shell{min-height:100vh}.center{min-height:100vh;display:grid;place-items:center;padding:28px}.box{width:min(520px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 20px 70px rgba(26,44,72,.12)}
+    .brand{display:flex;gap:14px;align-items:center;margin-bottom:22px}.mark{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,var(--navy),#214e83);color:#fff;font-weight:800}.brand h1{font-size:20px;margin:0}.brand p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+    h2{margin:0 0 8px;font-size:24px}.lead{color:var(--muted);margin:0 0 22px;line-height:1.6}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;font-weight:750;color:#3d4e66}.field input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font:inherit;outline:none}.field input:focus{border-color:#7aa8ef;box-shadow:0 0 0 3px rgba(20,99,223,.1)}
+    .btn{border:0;border-radius:12px;padding:12px 15px;font-weight:750;cursor:pointer}.btn.primary{background:var(--blue);color:#fff;width:100%}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:not-allowed}.error{min-height:18px;color:var(--err);font-size:13px;margin-top:10px}.hint{font-size:12px;color:var(--muted);line-height:1.55;background:#f6f9fc;border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:16px}
+    #appPanel{height:100vh;overflow:hidden;background:#fff}.cloudbar{height:44px;background:#091d3a;color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:12px}.cloudbar strong{font-size:13px}.cloudbar .spacer{flex:1}.cloudbar button{padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}.status{padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.1)}.status[data-type="ok"]{background:rgba(29,185,120,.18);color:#a9f1d2}.status[data-type="warn"]{background:rgba(235,164,55,.2);color:#ffe1a7}.status[data-type="error"]{background:rgba(232,80,91,.18);color:#ffc2c7}
+    iframe{width:100%;height:calc(100vh - 44px);border:0;background:#f3f6fa}.loader{width:48px;height:48px;border:5px solid #dce6f3;border-top-color:var(--blue);border-radius:50%;animation:spin .85s linear infinite;margin:0 auto 18px}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:720px){.cloudbar strong,.cloudbar #cloudUser{display:none}.cloudbar{gap:7px;padding:0 8px}.cloudbar button{padding:5px 7px;font-size:11px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section id="setupPanel" class="center" hidden>
+      <div class="box">
+        <div class="brand"><div class="mark">OL</div><div><h1>OM LINMAS SIAGA</h1><p>Cloud Setup • Kabupaten Tanah Bumbu</p></div></div>
+        <h2>Hubungkan penyimpanan cloud</h2>
+        <p class="lead">Masukkan Project URL dan <b>publishable/anon key</b> Supabase. Konfigurasi hanya disimpan pada browser perangkat ini dan tidak dimasukkan ke repository GitHub.</p>
+        <div class="field"><label>Supabase Project URL</label><input id="supabaseUrl" placeholder="https://xxxx.supabase.co" autocomplete="off"></div>
+        <div class="field"><label>Publishable / anon key</label><input id="supabaseKey" type="password" placeholder="sb_publishable_... atau anon key" autocomplete="off"></div>
+        <div class="field"><label>Workspace</label><input id="workspaceId" value="tanah-bumbu" autocomplete="off"></div>
+        <button id="saveCloudConfig" class="btn primary">Simpan & Hubungkan</button>
+        <div id="setupError" class="error"></div>
+        <div class="hint"><b>Keamanan:</b> gunakan hanya publishable/anon key di browser. Jangan pernah memasukkan <code>service_role</code> key. Jalankan file <code>supabase/schema.sql</code> terlebih dahulu pada SQL Editor Supabase.</div>
+      </div>
+    </section>
+
+    <section id="loginPanel" class="center" hidden>
+      <form id="cloudLogin" class="box">
+        <div class="brand"><div class="mark">OL</div><div><h1>OM LINMAS SIAGA</h1><p>Satlinmas Digital Command Center</p></div></div>
+        <h2>Login Cloud</h2>
+        <p class="lead">Masuk menggunakan akun operator yang dibuat di Supabase Authentication. Workspace: <b id="loginWorkspace">tanah-bumbu</b>.</p>
+        <div class="field"><label>Email</label><input id="loginEmail" type="email" required autocomplete="username"></div>
+        <div class="field"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
+        <button id="loginButton" class="btn primary">Masuk ke OM LINMAS SIAGA</button>
+        <div id="loginError" class="error"></div>
+        <div class="hint">Untuk keamanan data anggota, pendaftaran akun publik tidak tersedia dari halaman ini. Buat akun operator melalui menu <b>Authentication → Users</b> pada dashboard Supabase.</div>
+      </form>
+    </section>
+
+    <section id="loadingPanel" class="center" hidden>
+      <div class="box" style="text-align:center"><div class="loader"></div><h2>Menyiapkan data cloud</h2><p class="lead" style="margin-bottom:0">Mengambil data OM LINMAS SIAGA terbaru sebelum aplikasi dibuka.</p></div>
+    </section>
+
+    <section id="appPanel" hidden>
+      <div class="cloudbar">
+        <strong>OM LINMAS SIAGA CLOUD</strong>
+        <span id="cloudStatus" class="status" data-type="info">Menyiapkan cloud…</span>
+        <span class="spacer"></span>
+        <span id="cloudUser"></span>
+        <button id="changeCloud" type="button">Koneksi</button>
+        <button id="logoutCloud" type="button">Keluar</button>
+      </div>
+      <iframe id="appFrame" src="about:blank" title="OM LINMAS SIAGA"></iframe>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/cloud-sync.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(console.warn);
+    }
+  </script>
+</body>
+</html>
